@@ -19,12 +19,12 @@ If the Uninstall option is not available from Windows Programs or Features contr
 cd c\program files\crossmeta
 service_crossmeta.cmd check
 C:\Program Files\crossmeta> service_crossmeta.cmd check
-...
+
 Starting Remount Root file system ...
 Root file system check done and remounted.
 ```
 ## 4. How to unload Crossmeta driver modules?
-Crossmeta drivers can be unloaded cleanly, when there are no open files by applications. To initial unload
+Crossmeta drivers can be unloaded cleanly, when there are no open files by applications. To initiate unload
 ```powershell
 cd c\program files\crossmeta
 C:\Program Files\crossmeta>service_crossmeta.cmd status
@@ -37,11 +37,35 @@ cxvfsmgr is RUNNING
 C:\Program Files\crossmeta>service_crossmeta.cmd stop
 ```
 * umountall returns WIN32 error code 170 to indicate busy file systems but sometimes it can return -1 when there are no mounted file systems. In that case you can unload directly
-``powershell
+```powershell
 net stop cxvfs
 ```
-## 5. How to troubleshoot Crossmeta?
-1. The Crossmeta kernel messages from msgbuf can be viewed with dmesg
+## 6. Do you support Cloud disks?
+The Crossmeta Kernel has full PnP interface to Windows NT kernel and cloud disk attachment and removal is supported as any other PnP disk. You can verify its operation with dmesg
+```shell
+
+# dmesg
+
+Crossmeta Solutions Crossmeta 2.0-RELEASE #230 : Mon Apr 17 19:09:56 PDT 2017
+    bldmaster@buildhost.crossmeta.org:/build/release_2_0/crossmeta/sys/kern
+
+
+VFS: PnP DEVICE ARRIVAL \??\SCSI#Disk&Ven_Google&Prod_PersistentDisk#4&21cb0360&0&000200#{53f56307-b6bf-11d0-94f2-00a0c91efb8b} -> Disk Unit 1
+da1: major 3 minor 0x1000a
+#
+```
+## 7. How to run Windows command from busybox shell?
+```shell
+# cmd /c tasklist  | grep busybox
+busybox.exe                   4960 RDP-Tcp#10                 2      3,496 K
+busybox.exe                   3112 RDP-Tcp#10                 2      1,420 K
+busybox.exe                   1612 RDP-Tcp#10                 2      1,144 K
+#
+```
+
+## 7. How to troubleshoot Crossmeta?
+* The Crossmeta kernel messages from msgbuf can be viewed with dmesg
 ```powershell
 v:\bin\dmesg.exe
 ```
+* For any DLL related errors make sure v:\bin;v:\lib are in the PATH environment variable
