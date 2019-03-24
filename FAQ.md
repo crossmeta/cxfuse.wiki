@@ -62,8 +62,14 @@ busybox.exe                   3112 RDP-Tcp#10                 2      1,420 K
 busybox.exe                   1612 RDP-Tcp#10                 2      1,144 K
 #
 ```
+## 8. How to launch crossmeta commands from Windows command shell?
+The command (cmd) program automaically executes program with extension specified in PATHEXT variable. It is typically defined as follows
+```PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC```
 
-## 7. How to troubleshoot Crossmeta?
+Since the crossmeta commands in v:\bin directory have case-sensitive extension .exe to them, it is required to specify the full filename with extension to run them. If preferred you can add _.exe_ to PATHEXT so that it can be run without specifying any extension name.
+```set pathext=PATHEXT=.COM;.EXE;.exe;BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC```
+
+## 9. How to troubleshoot Crossmeta?
 * The Crossmeta kernel messages from msgbuf can be viewed with dmesg
 ```powershell
 v:\bin\dmesg.exe
