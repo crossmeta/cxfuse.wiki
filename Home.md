@@ -7,4 +7,4 @@ The development kit supports following [build environment](https://www.crossmeta
 * Microsoft DDK BUILD environment. 
 
 
-Crossmeta Blog https://www.crossmeta.io/blog
+Crossmeta Blog 
